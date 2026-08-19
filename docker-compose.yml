@@ -1,0 +1,16 @@
+services:
+  fireplace:
+    build: .
+    image: dru-fireplace:latest
+    container_name: dru-fireplace
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    environment:
+      MODBUS_HOST: "10.0.0.145"
+      MODBUS_PORT: "502"
+      FIREPLACE_UNIT: "2"
+      LISTEN_PORT: "8090"
+    # The NAS must reach the Honeywell gateway on the LAN.
+    # If status stays Offline in the UI, try: network_mode: host
+    # and drop the ports: section.
